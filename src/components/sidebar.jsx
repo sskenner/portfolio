@@ -25,7 +25,7 @@ export default class Sidebar extends Component {
                 <a href="index.html">santana kenner</a>
               </h1>
               <span className="email">
-                <a href="mailto:santana@igotittoo.org">santana@igotittoo.org</a>{" "}
+                <a href="mailto:santana@grind.bot">santana@grind.bot</a>{" "}
                 <i className="icon-mail"></i>
               </span>
             </div>

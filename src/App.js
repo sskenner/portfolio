@@ -2,8 +2,25 @@ import React, { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 const PUB = process.env.PUBLIC_URL;
-const EMAIL = "santana@igotittoo.org";
+const EMAIL = "santana@grind.bot";
 const CV = PUB + "/Santana_Kenner_Resume.pdf";
+
+// Grindbot (sole proprietorship). Links to grind.bot keep the referrer on purpose:
+// GoatCounter counts no-referrer visits to /bills and /receipts as card QR scans.
+const GB = {
+  site: "https://grind.bot",
+  bills: "https://grind.bot/bills",
+  receipts: "https://grind.bot/receipts",
+  book: "https://calendly.com/grindbotauto/free-look",
+  price: "https://forms.gle/ZjTnZTuziLZmVYBm9",
+  instagram: "https://www.instagram.com/grind.bot/",
+  email: "hello@grind.bot",
+  phone: "(929) 333-4349",
+  tel: "tel:+19293334349",
+  loomBills: "https://www.loom.com/share/677e0976ae814b7481e7a5b7cdd43725",
+  loomReceipts: "https://www.loom.com/share/6d6964ae8e6b42ccb7252785b3fc4f9d",
+};
+const isGrindbot = (href) => href.startsWith(GB.site);
 
 const Icon = {
   github: (
@@ -16,6 +33,16 @@ const Icon = {
       <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
     </svg>
   ),
+  instagram: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.2 12 2.2ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" />
+    </svg>
+  ),
+  globe: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.92 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z" />
+    </svg>
+  ),
   mail: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.3L4 7.2V17h16V7.2l-8 5.1ZM5.3 7l6.7 4.3L18.7 7H5.3Z" />
@@ -24,6 +51,40 @@ const Icon = {
 };
 
 const PROJECTS = [
+  {
+    id: "gb-bills",
+    tag: "Grindbot · AI + QuickBooks",
+    title: "Invoices → QuickBooks",
+    blurb: "Supplier invoices in the inbox become QuickBooks bills. No typing.",
+    body: [
+      "Watches the office Gmail inbox and picks out supplier invoices; invoices from other email accounts work by forwarding.",
+      "AI reads the vendor, invoice number, invoice date and amount from the PDF, whatever the layout.",
+      "Creates the bill in QuickBooks Online with the PDF attached and the vendor's usual expense account, after a quick review step.",
+      "Tested end to end in a QuickBooks Online sandbox on sample supplier invoices.",
+    ],
+    stack: ["Python", "Gmail API", "Claude API", "QuickBooks Online API"],
+    links: [
+      { label: "Watch demo", href: GB.loomBills },
+      { label: "grind.bot/bills", href: GB.bills },
+    ],
+  },
+  {
+    id: "gb-receipts",
+    tag: "Grindbot · AI vision",
+    title: "Receipts → QuickBooks by Job",
+    blurb: "Snap a paper receipt; the cost lands on the right job.",
+    body: [
+      "Reads a photo of a paper supply-house receipt, including the job name the crew writes on it, misspellings and all.",
+      "Matches the note to the right QuickBooks customer and job, and records an expense or bill against it with the photo attached.",
+      "Holds anything uncertain (a note that fits two jobs, a possible duplicate) for a person to approve instead of guessing.",
+      "Materials cost per job shows up in QuickBooks' Profit and Loss by Customer. Tested end to end in a sandbox on sample receipts.",
+    ],
+    stack: ["Python", "Claude vision", "QuickBooks Online API"],
+    links: [
+      { label: "Watch demo", href: GB.loomReceipts },
+      { label: "grind.bot/receipts", href: GB.receipts },
+    ],
+  },
   {
     id: "invoice",
     tag: "AI · Claude API",
@@ -113,6 +174,19 @@ const PROJECTS = [
 
 const EXPERIENCE = [
   {
+    role: "Founder",
+    org: "Grindbot",
+    when: "2026 – present",
+    points: [
+      "Sole proprietorship registered in New York in 2026 (business certificate filed with the county clerk).",
+      "Sets up AI automation for small trades contractors: supplier invoices and paper receipts go into QuickBooks with no typing, and costs land on the right job.",
+    ],
+    links: [
+      { label: "grind.bot", href: GB.site },
+      { label: "Book a free 20-min look", href: GB.book },
+    ],
+  },
+  {
     role: "Automation Engineer, Virtual Agent Services",
     org: "NYC Health + Hospitals",
     when: "2025 – present",
@@ -163,6 +237,26 @@ const STATS = [
   ["$250K+", "in Google grants"],
 ];
 
+function ExtLink({ href, className, children, ...rest }) {
+  const rel = isGrindbot(href) ? "noopener" : "noopener noreferrer";
+  return (
+    // rel always includes noopener; noreferrer is left off only for grind.bot links (see GB above)
+    // eslint-disable-next-line react/jsx-no-target-blank
+    <a href={href} className={className} target="_blank" rel={rel} {...rest}>
+      {children}
+    </a>
+  );
+}
+
+const GB_LINKS = [
+  ["Website", "grind.bot", GB.site],
+  ["Book", "Free 20-minute look (Calendly)", GB.book],
+  ["Price", "Get a fixed price by email (no call)", GB.price],
+  ["Email", GB.email, "mailto:" + GB.email],
+  ["Phone", GB.phone, GB.tel],
+  ["Instagram", "@grind.bot", GB.instagram],
+];
+
 function Panel({ panel, onClose }) {
   const closeRef = useRef(null);
   useEffect(() => {
@@ -195,11 +289,53 @@ function Panel({ panel, onClose }) {
         </div>
         <div className="panel-links">
           {p.links.map((l) => (
-            <a key={l.href} className="btn" href={l.href} target="_blank" rel="noopener noreferrer">
+            <ExtLink key={l.href} className="btn" href={l.href}>
               {l.label} <span aria-hidden="true">↗</span>
-            </a>
+            </ExtLink>
           ))}
         </div>
+      </>
+    );
+  } else if (panel.type === "grindbot") {
+    kicker = "my automation business";
+    title = "Grindbot";
+    content = (
+      <>
+        <p className="lead">
+          You do the job. We do the grind. Grindbot sets up AI automation for small trades contractors, so
+          supplier invoices and paper receipts get into QuickBooks without anyone typing them, and every cost
+          lands on the right job.
+        </p>
+        <ul className="points">
+          <li>Supplier invoices from email become QuickBooks bills with the PDF attached.</li>
+          <li>Paper supply-house receipts become expenses on the right job, with the photo attached.</li>
+          <li>Start with a free 20-minute look: we find the task that eats the most time and name one fix and its price.</li>
+        </ul>
+        <div className="panel-links">
+          <ExtLink className="btn" href={GB.loomBills}>
+            Demo: invoices → QuickBooks <span aria-hidden="true">↗</span>
+          </ExtLink>
+          <ExtLink className="btn" href={GB.loomReceipts}>
+            Demo: receipts → QuickBooks <span aria-hidden="true">↗</span>
+          </ExtLink>
+        </div>
+        <dl className="skills">
+          {GB_LINKS.map(([k, label, href]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>
+                {href.startsWith("http") ? <ExtLink href={href}>{label}</ExtLink> : <a href={href}>{label}</a>}
+              </dd>
+            </div>
+          ))}
+          <div>
+            <dt>Business</dt>
+            <dd>
+              Grindbot is a sole proprietorship owned by Santana Kenner, registered in New York in 2026 (business
+              certificate filed with the county clerk).
+            </dd>
+          </div>
+        </dl>
       </>
     );
   } else if (panel.type === "experience") {
@@ -220,6 +356,15 @@ function Panel({ panel, onClose }) {
                 <li key={pt}>{pt}</li>
               ))}
             </ul>
+            {x.links && (
+              <div className="panel-links job-links">
+                {x.links.map((l) => (
+                  <ExtLink key={l.href} className="btn" href={l.href}>
+                    {l.label} <span aria-hidden="true">↗</span>
+                  </ExtLink>
+                ))}
+              </div>
+            )}
           </section>
         ))}
       </div>
@@ -272,7 +417,11 @@ function Panel({ panel, onClose }) {
 }
 
 export default function App() {
-  const [panel, setPanel] = useState(null);
+  // Deep link: ?panel=grindbot | experience | about opens that panel on load
+  const [panel, setPanel] = useState(() => {
+    const t = new URLSearchParams(window.location.search).get("panel");
+    return ["grindbot", "experience", "about"].includes(t) ? { type: t } : null;
+  });
   const close = () => setPanel(null);
 
   return (
@@ -283,6 +432,7 @@ export default function App() {
           santana kenner<span className="cursor">_</span>
         </div>
         <nav aria-label="Main">
+          <button onClick={() => setPanel({ type: "grindbot" })}>Grindbot</button>
           <button onClick={() => setPanel({ type: "experience" })}>Experience</button>
           <button onClick={() => setPanel({ type: "about" })}>About</button>
           <a href={CV} target="_blank" rel="noopener noreferrer">
@@ -303,7 +453,11 @@ export default function App() {
               <span className="cursor">_</span>
             </h1>
             <p className="sub">
-              Automation Engineer · New York, NY
+              Automation Engineer · Founder,{" "}
+              <button className="sub-link" onClick={() => setPanel({ type: "grindbot" })}>
+                Grindbot
+              </button>{" "}
+              · New York, NY
             </p>
             <div className="socials">
               <a href="https://github.com/sskenner" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -312,10 +466,18 @@ export default function App() {
               <a href="https://www.linkedin.com/in/santanakenner" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 {Icon.linkedin}
               </a>
+              <ExtLink href={GB.instagram} aria-label="Grindbot on Instagram">
+                {Icon.instagram}
+              </ExtLink>
+              <ExtLink href={GB.site} aria-label="Grindbot website, grind.bot">
+                {Icon.globe}
+              </ExtLink>
               <a href={"mailto:" + EMAIL} aria-label="Email">
                 {Icon.mail}
               </a>
-              <span className="email">{EMAIL}</span>
+              <a className="email" href={"mailto:" + EMAIL}>
+                {EMAIL}
+              </a>
             </div>
           </div>
         </section>

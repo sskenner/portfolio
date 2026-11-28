@@ -146,12 +146,26 @@ button { font: inherit; color: inherit; }
 }
 .socials a:hover { border-color: var(--green); box-shadow: var(--glow); }
 .socials svg { width: 17px; height: 17px; fill: var(--ink); }
-.email { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.email { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; }
+.email:hover { color: var(--green); }
+.socials a.email { width: auto; height: auto; border: 0; border-radius: 0; box-shadow: none; }
+.sub-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--green);
+  border-bottom: 1px dashed var(--green);
+}
+.sub-link:hover { text-shadow: var(--glow); }
+.job-links { margin: -6px 0 12px; }
+.skills dd a { color: var(--cyan); }
 
 /* project tiles */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: clamp(10px, 1.6vh, 18px);
   min-height: 0;
@@ -303,11 +317,13 @@ button { font: inherit; color: inherit; }
   .tile-title { overflow-wrap: anywhere; }
   .hero h1 { font-size: 21px; }
   .brand { letter-spacing: 0.1em; font-size: 12px; }
-  .topbar nav { gap: 12px; }
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .topbar nav { gap: 12px; flex-wrap: wrap; }
+  .sub { overflow-wrap: anywhere; }
   .tile-blurb { display: none; }
   .stats { grid-template-columns: 1fr; gap: 6px; }
   .topbar nav button, .topbar nav a { font-size: 12px; }
-  .email { width: 100%; }
+  .socials a.email { width: 100%; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
