@@ -28,7 +28,7 @@ export default class Timeline extends Component {
                       </div>
                       <div className="timeline-label">
                         <h2>
-                          Automation Engineer, Virtual Agent Services at NYC Health + Hospitals{" "} <span>06/2025-present</span>
+                          Sr. Systems Analyst · Automation Engineering, Virtual Agent Services at NYC Health + Hospitals{" "} <span>06/2025-present</span>
                         </h2>
                         <p>
                           • Built a real-time NICE CXone queue alert that posts each waiting call to Webex by webhook, with failsafe branching so a Webex outage can't drop a call

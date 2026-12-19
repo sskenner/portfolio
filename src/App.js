@@ -187,7 +187,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    role: "Automation Engineer, Virtual Agent Services",
+    role: "Sr. Systems Analyst · Automation Engineering, Virtual Agent Services",
     org: "NYC Health + Hospitals",
     when: "2025 – present",
     points: [
@@ -462,7 +462,7 @@ export default function App() {
               <span className="cursor">_</span>
             </h1>
             <p className="sub">
-              Automation Engineer · Founder,{" "}
+              Automation &amp; AI Integration · Founder,{" "}
               <button className="sub-link" onClick={() => setPanel({ type: "grindbot" })}>
                 Grindbot
               </button>{" "}

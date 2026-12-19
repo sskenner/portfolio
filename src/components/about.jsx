@@ -24,8 +24,8 @@ export default class About extends Component {
                         the decisions, so every result can be audited.
                       </p>
                       <p>
-                        I'm an Automation Engineer on the Virtual Agent
-                        Services team at NYC Health + Hospitals, where I've
+                        I'm a Senior Systems Analyst doing automation
+                        engineering on the Virtual Agent Services team at NYC Health + Hospitals, where I've
                         supported 45,000+ employees. I build the alerts,
                         pipelines, and reports that keep the service desk and
                         contact center running. I also co-founded iGotITtoo.org,
